@@ -21,7 +21,6 @@ Output: docs-private/kilncast-visual-track.mp4 (kept out of the repo)
 
 from __future__ import annotations
 
-import gzip
 import json
 import re
 import sys
@@ -156,7 +155,7 @@ def replay_frame(storm, hour, show_forecast_chart=False):
             ha="right", fontweight="bold")
 
     panels = {"baseline": (0.04, 0.47, "run-when-sunny", base), "mpc": (0.53, 0.96, "reads the forecast", mpc)}
-    for _, (x0, x1, title, df) in panels.items():
+    for x0, x1, title, df in panels.values():
         row = df.iloc[hour]
         cum = df["ch4_cum"].iloc[hour]
         mid = (x0 + x1) / 2
@@ -173,7 +172,7 @@ def replay_frame(storm, hour, show_forecast_chart=False):
         if title == "run-when-sunny" and hour > 24 and recent < 0.5:
             ax.text(mid, top - 0.06, "STALLED", ha="center", fontsize=16, color="white",
                     fontweight="bold",
-                    bbox=dict(boxstyle="round,pad=0.3", facecolor=RED, edgecolor="none"))
+                    bbox={"boxstyle": "round,pad=0.3", "facecolor": RED, "edgecolor": "none"})
     ax.text(0.5, 0.01, f"{storm['site']} - real 2025 weather, real as-issued forecasts (with real error)",
             ha="center", fontsize=12, color=GREY)
     return fig_to_frame(fig)
@@ -339,10 +338,10 @@ def fault_frame(fault, clean, detect_h, hour, h0=180, h1=400):
         ax1.annotate("fault DETECTED (2h mode mismatch)\nreplanning without the kiln",
                      xy=(detect_h, ax1.get_ylim()[1] * 0.55), fontsize=13, fontweight="bold",
                      xytext=(detect_h + 12, ax1.get_ylim()[1] * 0.35),
-                     arrowprops=dict(arrowstyle="->", lw=1.2))
+                     arrowprops={"arrowstyle": "->", "lw": 1.2})
     if reveal >= 312:
         ax2.annotate("repair notification - kiln re-enabled", xy=(312, 0.15), fontsize=13,
-                     xytext=(320, 0.35), arrowprops=dict(arrowstyle="->", lw=1.2))
+                     xytext=(320, 0.35), arrowprops={"arrowstyle": "->", "lw": 1.2})
     fig.text(0.5, 0.02, "Seville, July 2025 - monthly cost of the 3-day outage: -9.5%",
              ha="center", fontsize=13, color=GREY)
     return fig_to_frame(fig)
@@ -398,13 +397,13 @@ def main() -> None:
 
     def emit(frame, seconds):
         nonlocal total
-        for _ in range(int(round(seconds * FPS))):
+        for _ in range(round(seconds * FPS)):
             writer.append_data(frame)
             total += 1
 
     def emit_anim(frame_fn, hours, seconds):
         nonlocal total
-        n_frames = int(round(seconds * FPS))
+        n_frames = round(seconds * FPS)
         last_hour = None
         frame = None
         for k in range(n_frames):

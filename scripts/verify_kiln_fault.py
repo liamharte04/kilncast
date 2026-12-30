@@ -38,7 +38,6 @@ def main() -> None:
         print(f"{d:>4}{daily_c.get(d, 0):>8.0f}{daily_f.get(d, 0):>8.0f}"
               f"{daily_f.get(d, 0) - daily_c.get(d, 0):>+8.0f}{mark}")
 
-    window = slice(FAULT_D0 - 1, FAULT_D1 + 3)
     print("\nFault-window detail (fault run): silo, co2 buffer, kiln temp, methane")
     sub = fault[(fault["day"] >= FAULT_D0 - 1) & (fault["day"] <= FAULT_D1 + 2)]
     daily = sub.groupby("day").agg(

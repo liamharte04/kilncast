@@ -176,5 +176,6 @@ scripts/      one-off tools incl. the GIF renderer
 tests/        conservation, no-lookahead, constraint enforcement
 ```
 
-License: MIT. Built by [Liam Harte](https://liamharte.com), founder of
+License: [MIT](LICENSE). Weather data by [Open-Meteo](https://open-meteo.com/)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Built by [Liam Harte](https://liamharte.com), founder of
 [Rephobia](https://rephobia.com).

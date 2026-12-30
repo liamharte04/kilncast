@@ -74,7 +74,6 @@ def draw_frame(frames, hour, key, caption: str | None = None):
     ax.axis("off")
 
     base = frames["baseline"]
-    mpc = frames["mpc"]
     n = len(base)
     hour = min(hour, n - 1)
     t = base.index[hour]
@@ -114,7 +113,7 @@ def draw_frame(frames, hour, key, caption: str | None = None):
         if ctrl == "baseline" and hour > 24 and recent < 0.5:
             ax.text(mid, 0.70, "STALLED", ha="center", fontsize=13, color="white",
                     fontweight="bold",
-                    bbox=dict(boxstyle="round,pad=0.25", facecolor=COL["stall"], edgecolor="none"))
+                    bbox={"boxstyle": "round,pad=0.25", "facecolor": COL["stall"], "edgecolor": "none"})
 
     site = key.split("_2025")[0].replace("_", " ")
     ax.text(0.5, 0.005, f"{site} - real 2025 weather, real as-issued forecasts (with real error)",
@@ -122,8 +121,8 @@ def draw_frame(frames, hour, key, caption: str | None = None):
     if caption:
         ax.text(0.5, 0.865, caption, ha="center", va="center", fontsize=15,
                 fontweight="bold", color="#222",
-                bbox=dict(boxstyle="round,pad=0.45", facecolor="#ffffff",
-                          edgecolor="#222", alpha=0.95))
+                bbox={"boxstyle": "round,pad=0.45", "facecolor": "#ffffff",
+                      "edgecolor": "#222", "alpha": 0.95})
     fig.tight_layout(pad=0.4)
     fig.canvas.draw()
     img = np.asarray(fig.canvas.buffer_rgba())[:, :, :3]

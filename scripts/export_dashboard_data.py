@@ -12,6 +12,7 @@ Usage: uv run python scripts/export_dashboard_data.py
 from __future__ import annotations
 
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -84,7 +85,6 @@ def main() -> None:
     storm_file = RESULTS_DIR / "storm_week.txt"
     if storm_file.exists():
         key, week_start = storm_file.read_text().strip().split(",")
-        site_name = " ".join(key.split("_")[:2]).replace("_", " ")
         month = key.split("_")[-1]
         sites = load_sites()
         site_label = next((s for s in sites if s.replace(" ", "_") in key), None)
@@ -102,7 +102,7 @@ def main() -> None:
 
     def sanitize(obj):
         """Browsers reject Infinity/NaN - legacy result files may contain them."""
-        if isinstance(obj, float) and (obj != obj or obj in (float("inf"), float("-inf"))):
+        if isinstance(obj, float) and not math.isfinite(obj):
             return None
         if isinstance(obj, dict):
             return {k: sanitize(v) for k, v in obj.items()}
