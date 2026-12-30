@@ -12,7 +12,12 @@ plant, scheduled against real archived weather forecasts.*
 - **Wiltshire, October: baseline 41 kg, forecast-MPC 726 kg** - 18x from the
   same sky, in Rivan's own county
 
-Built for [SoTA Commission II: Intermittent Abundance](https://sotaletters.substack.com/p/sota-commission-ii-intermittent-abundance).
+Winner of the [Grand Commission](https://sotaletters.substack.com/p/results-for-sota-commission-ii-intermittent)
+in [SoTA Commission II: Intermittent Abundance](https://sotaletters.substack.com/p/sota-commission-ii-intermittent-abundance).
+
+- **Explore the results:** [Kilncast on liamharte.com](https://liamharte.com/work/kilncast/)
+- **Read the story:** [How do we become a Type I civilisation?](https://sotaletters.substack.com/p/how-do-we-become-a-type-i-civilisation),
+  Liam Harte's letter in SoTA Letters
 
 ## Quickstart
 
@@ -171,4 +176,5 @@ scripts/      one-off tools incl. the GIF renderer
 tests/        conservation, no-lookahead, constraint enforcement
 ```
 
-License: MIT. Built by [Liam Harte](https://rephobia.com).
+License: MIT. Built by [Liam Harte](https://liamharte.com), founder of
+[Rephobia](https://rephobia.com).
